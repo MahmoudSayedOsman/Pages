@@ -1,5 +1,6 @@
 google.com, pub-9934551807819878, DIRECT, f08c47fec0942fa0
 vungle.com, 6b1ffc333256b0691815130e, DIRECT, c107d686becd2d77
+liftoff.ai, 6b1ffc333256b0691815130e, DIRECT, c107d686becd2d77
 inmobi.com, 2604b44fd9604d8fbb0a65c16ad1bede, DIRECT, 83e75a7ae333ca9d
 inmobi.com, 950a9d2cde8c4772acbaa0e45a1b20d3, DIRECT, 83e75a7ae333ca9d
 unity.com, 1374453999359, DIRECT, 96cabb5fbdde37a7
