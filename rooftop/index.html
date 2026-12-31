@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حرب السطوح - Rooftop War</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="تعالى نتحدى بعض على السطوح! دوس وادخل الأوضة.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="حرب السطوح - Rooftop War">
+<meta property="og:description" content="تعالى نتحدى بعض على السطوح! دوس وادخل الأوضة.">
+<meta property="og:image" content="https://mmsosoft.com/rooftop/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#c9744f;color:#fff;font-family:"Segoe UI",Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
+main{width:100%;max-width:440px;background:rgba(42,26,16,.93);border:4px solid #7a5232;border-radius:18px;padding:0 22px 22px;text-align:center;overflow:hidden}
+img{display:block;width:calc(100% + 44px);margin:0 -22px 18px}
+h1{margin:0 0 8px;font-size:30px;color:#ffd23a}
+p{margin:12px 0;font-size:18px;line-height:1.6}
+#code{direction:ltr;font-size:44px;font-weight:700;letter-spacing:8px;margin:12px 0;user-select:all}
+a.go{display:block;background:#f08c1e;color:#fff;text-decoration:none;font-size:24px;font-weight:700;border-radius:12px;padding:16px;margin:18px 0 6px}
+a.go:focus-visible{outline:3px solid #fff}
+.small{font-size:16px;color:#e8d8c4}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<img src="cover.jpg" width="1200" height="630" alt="" style="height:auto">
+<h1 id="title"></h1>
+<p id="line"></p>
+<div id="code" hidden></div>
+<a id="go" class="go" hidden></a>
+<p id="note" class="small"></p>
+</main>
+<script>
+// Put the game's Google Play page here when it is out: the button then takes whoever has no game to it.
+var STORE = "https://play.google.com/store/apps/details?id=com.mmsosoft.harbelsotooh";
+var PACKAGE = "com.mmsosoft.harbelsotooh";
+var asked = new URLSearchParams(location.search), room = asked.get("room") || "", missing = asked.has("missing");
+if (!/^[0-9]{6}$/.test(room)) room = "";
+var arabic = !/^en/i.test(navigator.language || "ar"), android = /android/i.test(navigator.userAgent);
+function t(ar, en) { return arabic ? ar : en; }
+function put(id, words) { var e = document.getElementById(id); e.textContent = words; e.hidden = !words; return e; }
+document.documentElement.lang = arabic ? "ar" : "en";
+document.documentElement.dir = arabic ? "rtl" : "ltr";
+put("title", t("حرب السطوح", "Rooftop War"));
+put("line", room ? t("صاحبك مستنيك على السطح! كود الأوضة:", "Your friend is waiting on the roof! Room code:") : t("لعبة سطوح صعيدي ليك ولصحابك", "A rooftop battle for you and your friends"));
+put("code", room);
+if (android) {
+  var here = "https://mmsosoft.com/rooftop/?" + (room ? "room=" + room + "&" : "") + "missing";
+  var go = put("go", t("افتح اللعبة", "Open the game"));
+  go.href = "intent://mmsosoft.com/rooftop/" + (room ? "?room=" + room : "") + "#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=" + PACKAGE + ";S.browser_fallback_url=" + encodeURIComponent(STORE || here) + ";end";
+  put("note", missing ? t("اللعبة مش متسطبة على الموبايل ده. قريب على جوجل بلاي!", "The game isn't installed on this phone. Coming soon to Google Play!")
+    : room ? t("ولو مافتحتش: افتح اللعبة، «العب مع صاحبك»، «معايا كود»", "If it doesn't open: open the game, Play a friend, I have a code") : "");
+} else put("note", t("اللعبة على أندرويد. افتح اللينك ده من موبايلك", "The game is for Android. Open this link on your phone"));
+</script>
+</body>
+</html>

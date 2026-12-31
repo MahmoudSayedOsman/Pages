@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.mmsosoft.harbelsotooh",
+      "sha256_cert_fingerprints": [
+        "4B:9C:3C:C3:00:0A:EA:B7:CF:01:6E:43:15:AA:05:A7:60:D8:7F:49:61:EA:71:35:6E:FE:D8:1C:B0:B2:2D:7F",
+        "6F:00:F7:DE:3D:78:F4:22:EB:8E:01:5D:3F:35:BF:BA:27:53:9C:4E:E4:D0:AB:53:39:79:14:0E:4A:0E:7A:66"
+      ]
+    }
+  }
+]

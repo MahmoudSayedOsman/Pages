@@ -1,0 +1,2 @@
+# GitHub Pages leaves out folders that begin with a dot unless they are named here.
+include: [".well-known"]
